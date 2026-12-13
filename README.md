@@ -47,3 +47,7 @@ python python/04_rank_uncertainty.py
 
 Scripts 03 and 04 use random resampling with a fixed seed (a minute or two each). A different
 seed changes the last decimals slightly.
+
+## License
+
+MIT (see LICENSE).
