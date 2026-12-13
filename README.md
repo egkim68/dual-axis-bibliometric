@@ -22,7 +22,7 @@ field and publication year. It is reported next to the number of articles (N).
 Article records come from the Crossref API (journal articles, 2021 to 2025, citation counts
 retrieved 13 December 2026). Journals were chosen from the 2025 SCImago list: all 285
 library and information science journals, plus 80 random journals in each of six other
-fields. Journals with fewer than 30 articles are left out. Journal names are replaced by codes.
+fields. Journals with fewer than 30 articles are left out. Journal names are replaced by codes. One journal lists each version of an article under its own DOI; those versions are merged (citations summed, year of the first version).
 
 ## Calculating RP for your own journals
 
