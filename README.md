@@ -1,44 +1,54 @@
-# Dual-Axis Bibliometric Framework: Data and Code
+# Recognition Percentile
 
-This repository contains the aggregated journal-level data and R analysis code for:
+Data and R code for Kim and Min, *Separating Output from Recognition in Journal Evaluation:
+A Percentile-Based Dual-Axis Indicator* (manuscript).
 
-> Kim, E., & Min, S. (2026). *Evaluating Journals Through Citation Distribution and Output-Recognition Balance: A Dual-Axis Metric Suite.*
+A journal's Recognition Percentile (RP) is the average percentile of its articles within
+field and publication year. It is reported next to the number of articles (N).
 
 ## Files
 
-| File | Description |
-|------|-------------|
-| `journal_metrics.csv` | Aggregated metrics for 72 Q1 LIS journals (see below) |
-| `dual_axis_bibliometric.R` | Full R analysis script (Sections 1–9) |
+* `data/articles.csv.gz`: the articles used in the paper (anonymized journal code, field, year, citations)
+* `data/example_articles.csv`: the worked example of the paper (three journals)
+* `R/rp_calculator.R` and `python/rp_calculator.py`: calculate N and RP from a table of journal, year and citations (same result in R or Python)
+* `R/02_indicators.R`: N, RP and the other journal-level numbers (Table 4)
+* `R/03_reliability.R`: reliability and persistence (Tables 5, 7 and 8)
+* `R/04_rank_uncertainty.R`: rank intervals (Table 9)
+* `R/00_functions.R`: helper functions used by the other scripts
+* `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
 
-## journal_metrics.csv — Column Definitions
+## Data
 
-| Column | Description |
-|--------|-------------|
-| `Journal` | Journal title (from SJR 2024) |
-| `SJR` | SCImago Journal Rank score (2024) |
-| `H_index` | H-index (SJR 2024) |
-| `N` | Total articles published (2020–2023, from Scopus) |
-| `N_plus` | Number of articles that received at least one citation |
-| `C` | Total citations received |
-| `MCR` | Mean Citation Rate = C / N |
-| `CPR` | Cited Paper Rate = N+ / N |
-| `CDS` | Citation Distribution Score = (MCR × CPR × N) / ln(N + 1) |
-| `HIS` | Harmonic Impact Score = ln(1 + 2·N+·C / (N+ + C)) |
-| `Quadrant` | I = high CDS & high HIS; II = low CDS & high HIS; III = low CDS & low HIS; IV = high CDS & low HIS |
+Article records come from the Crossref API (journal articles, 2021 to 2025, citation counts
+retrieved 13 December 2026). Journals were chosen from the 2025 SCImago list: all 285
+library and information science journals, plus 80 random journals in each of six other
+fields. Journals with fewer than 30 articles are left out. Journal names are replaced by codes.
 
-## Data Sources
+## Calculating RP for your own journals
 
-- **Article-level citation data**: Scopus (retrieved 2024; raw records not redistributed per Elsevier licensing terms)
-- **SJR scores and journal metadata**: SCImago Journal Rankings 2024, freely available at [scimagojr.com](https://www.scimagojr.com)
+```r
+source("R/rp_calculator.R")
+result <- recognition_percentile(read.csv("data/example_articles.csv"))
+```
 
-## Reproducibility
+In Python (needs pandas):
 
-To reproduce all tables and figures from the paper, run `dual_axis_bibliometric.R` in RStudio section by section. The script reads `journal_metrics.csv` (Section 1 aggregate step is bypassed when using the pre-computed file) and the SJR file available from SCImago.
+```
+python python/rp_calculator.py data/example_articles.csv results.csv
+```
 
-Required R packages: `tidyverse`, `ggrepel`, `pheatmap`, `boot`, `patchwork`
+The table needs one row per article (journal, year, citations) and must contain all articles of
+the field, since they form the reference pool.
 
-## License
+## Running the code
 
-Code: MIT License  
-Data (`journal_metrics.csv`): CC BY 4.0
+Run from this folder, with R 4.0 or later (base R only):
+
+```
+Rscript R/02_indicators.R
+Rscript R/03_reliability.R
+Rscript R/04_rank_uncertainty.R
+```
+
+Scripts 03 and 04 use random resampling with a fixed seed. Last decimals can differ
+slightly from the paper.
