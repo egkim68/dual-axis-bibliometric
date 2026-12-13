@@ -1,6 +1,6 @@
 # Recognition Percentile
 
-Data and R code for Kim and Min, *Separating Output from Recognition in Journal Evaluation:
+Data and Python code for Kim and Min, *Separating Output from Recognition in Journal Evaluation:
 A Percentile-Based Dual-Axis Indicator* (manuscript).
 
 A journal's Recognition Percentile (RP) is the average percentile of its articles within
@@ -10,11 +10,11 @@ field and publication year. It is reported next to the number of articles (N).
 
 * `data/articles.csv.gz`: the articles used in the paper (anonymized journal code, field, year, citations)
 * `data/example_articles.csv`: the worked example of the paper (three journals)
-* `R/rp_calculator.R` and `python/rp_calculator.py`: calculate N and RP from a table of journal, year and citations (same result in R or Python)
-* `R/02_indicators.R`: N, RP and the other journal-level numbers (Table 4)
-* `R/03_reliability.R`: reliability and persistence (Tables 5, 7 and 8)
-* `R/04_rank_uncertainty.R`: rank intervals (Table 9)
-* `R/00_functions.R`: helper functions used by the other scripts
+* `python/rp_calculator.py`: calculates N and RP from a table of journal, year and citations
+* `python/02_indicators.py`: N, RP and the other journal-level numbers (Tables 4 and 6)
+* `python/03_reliability.py`: reliability and persistence (Tables 5, 7 and 8)
+* `python/04_rank_uncertainty.py`: rank intervals (Table 9)
+* `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
 
 ## Data
@@ -26,29 +26,24 @@ fields. Journals with fewer than 30 articles are left out. Journal names are rep
 
 ## Calculating RP for your own journals
 
-```r
-source("R/rp_calculator.R")
-result <- recognition_percentile(read.csv("data/example_articles.csv"))
-```
-
-In Python (needs pandas):
-
 ```
 python python/rp_calculator.py data/example_articles.csv results.csv
 ```
 
-The table needs one row per article (journal, year, citations) and must contain all articles of
-the field, since they form the reference pool.
+The table needs one row per article (columns `journal`, `year`, `citations`) and must contain all
+articles of the field, since they form the reference pool. Add a `field` column if the pool has
+several fields. In Python, `from rp_calculator import recognition_percentile` gives the same result
+for a data frame.
 
-## Running the code
+## Running the analysis
 
-Run from this folder, with R 4.0 or later (base R only):
+Run from this folder with Python 3.9 or later (numpy, pandas and scipy):
 
 ```
-Rscript R/02_indicators.R
-Rscript R/03_reliability.R
-Rscript R/04_rank_uncertainty.R
+python python/02_indicators.py
+python python/03_reliability.py
+python python/04_rank_uncertainty.py
 ```
 
-Scripts 03 and 04 use random resampling with a fixed seed. Last decimals can differ
-slightly from the paper.
+Scripts 03 and 04 use random resampling with a fixed seed (a minute or two each). A different
+seed changes the last decimals slightly.

@@ -1,3 +1,2 @@
-data/raw/
-data/articles_refetched.csv.gz
-.Rhistory
+__pycache__/
+*.pyc
