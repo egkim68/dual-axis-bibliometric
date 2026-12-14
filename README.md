@@ -14,7 +14,8 @@ field and publication year. It is reported next to the number of articles (N).
 * `python/02_indicators.py`: N, RP and the other journal-level numbers (Tables 4 and 6)
 * `python/03_reliability.py`: reliability and persistence, including the top-10-percent share (Tables 5, 7 and 8)
 * `python/04_rank_uncertainty.py`: rank intervals (Table 9)
-* `python/05_shrinkage.py`: test of shrinking the RP of small journals toward 0.5 (Section 5)
+* `python/05_shrinkage.py`: shrinking the RP of small journals toward 0.5, all seven fields (Section 3.9)
+* `python/07_sjr_benchmark.py`: rank correlation of each indicator with SJR (Section 3.10); needs your own file of journal codes and SJR values, which are not published because they identify journals
 * `python/06_requirements_check.py`: additivity and duplication checks (Section 3.6) and the sample description (Section 3.1)
 * `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
