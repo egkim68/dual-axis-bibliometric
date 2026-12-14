@@ -17,6 +17,7 @@ field and publication year. It is reported next to the number of articles (N).
 * `python/05_shrinkage.py`: shrinking the RP of small journals toward 0.5, all seven fields (Section 3.9)
 * `python/07_sjr_benchmark.py`: rank correlation of each indicator with SJR (Section 3.10); needs your own file of journal codes and SJR values, which are not published because they identify journals
 * `python/08_open_access.py`: open access articles against other articles, within and between journals (Section 3.11)
+* `python/09_open_access_scopus.py`: the same open access comparison from Scopus alone; needs your own Scopus export, which names journals and is not published
 * `python/06_requirements_check.py`: additivity and duplication checks (Section 3.6) and the sample description (Section 3.1)
 * `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
