@@ -36,6 +36,7 @@ def score(x, name):
     if name == "YNM":  return x["relative"].mean()                # year-normalized mean
     if name == "T0":   return np.exp(x["log_c"].mean()) - 1        # geometric-mean score
     if name == "W":    return x["points"].mean()                   # class-weighted score
+    if name == "PP10": return (x["u"] >= 0.90).mean()              # share of articles in the top 10 percent
     raise ValueError(name)
 
 

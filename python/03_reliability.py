@@ -8,7 +8,7 @@ import pandas as pd
 from scipy.stats import rankdata
 from common import FIELDS, load_articles, rank_cor, score, spearman_brown
 
-INDICATORS = ["RP", "T0", "Mean", "YNM", "W"]
+INDICATORS = ["RP", "T0", "Mean", "YNM", "W", "PP10"]
 COMPARATORS = INDICATORS[1:]
 N_SPLITS = 200      # random split-half repetitions averaged for the point estimates
 N_BOOT_SPLITS = 50  # of these, the number used inside the bootstrap

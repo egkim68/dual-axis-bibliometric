@@ -1,7 +1,7 @@
 # Recognition Percentile
 
-Data and Python code for Kim and Min, *Separating Output from Recognition in Journal Evaluation:
-A Percentile-Based Dual-Axis Indicator* (manuscript).
+Data and Python code for Kim and Min, *Recognition Percentile: A Journal Indicator with a Probability
+Interpretation and Quantified Ranking Uncertainty* (manuscript).
 
 A journal's Recognition Percentile (RP) is the average percentile of its articles within
 field and publication year. It is reported next to the number of articles (N).
@@ -12,8 +12,9 @@ field and publication year. It is reported next to the number of articles (N).
 * `data/example_articles.csv`: the worked example of the paper (three journals)
 * `python/rp_calculator.py`: calculates N and RP from a table of journal, year and citations
 * `python/02_indicators.py`: N, RP and the other journal-level numbers (Tables 4 and 6)
-* `python/03_reliability.py`: reliability and persistence (Tables 5, 7 and 8)
+* `python/03_reliability.py`: reliability and persistence, including the top-10-percent share (Tables 5, 7 and 8)
 * `python/04_rank_uncertainty.py`: rank intervals (Table 9)
+* `python/05_shrinkage.py`: test of shrinking the RP of small journals toward 0.5 (Section 5)
 * `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
 
