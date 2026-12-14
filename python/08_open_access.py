@@ -48,3 +48,20 @@ for label, kind in (("any open access", None), ("gold", "gold"), ("hybrid", "hyb
 out = pd.DataFrame(rows)
 out.to_csv("output/open_access.csv", index=False)
 print(out.round(4).to_string(index=False))
+
+# Same within-journal comparison with other scores: signal to noise = estimate / bootstrap standard error
+rows = []
+for name, col in (("RP", "u"), ("year-normalized mean", "relative"), ("raw mean citations", "citations")):
+    a = d[d["oa"]].groupby("journal")[col].agg(["mean", "size"])
+    b = d[d["oa_type"] == "none"].groupby("journal")[col].agg(["mean", "size"])
+    j = a.join(b, lsuffix="_oa", rsuffix="_other", how="inner")
+    j = j[(j["size_oa"] >= MIN) & (j["size_other"] >= MIN)]
+    w = (2 / (1 / j["size_oa"] + 1 / j["size_other"])).values
+    diff = (j["mean_oa"] - j["mean_other"]).values
+    est = np.average(diff, weights=w)
+    boot = [np.average(diff[i], weights=w[i]) for i in (rng.integers(0, len(j), len(j)) for _ in range(2000))]
+    rows.append(dict(score=name, journals=len(j), within_gap=est, signal_to_noise=est / np.std(boot),
+                     share_of_journals_open_access_ahead=(diff > 0).mean()))
+cmp = pd.DataFrame(rows)
+cmp.to_csv("output/open_access_scores.csv", index=False)
+print(cmp.round(3).to_string(index=False))
