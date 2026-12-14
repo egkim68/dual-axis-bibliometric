@@ -15,6 +15,7 @@ field and publication year. It is reported next to the number of articles (N).
 * `python/03_reliability.py`: reliability and persistence, including the top-10-percent share (Tables 5, 7 and 8)
 * `python/04_rank_uncertainty.py`: rank intervals (Table 9)
 * `python/05_shrinkage.py`: test of shrinking the RP of small journals toward 0.5 (Section 5)
+* `python/06_requirements_check.py`: additivity and duplication checks (Section 3.6) and the sample description (Section 3.1)
 * `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
 
