@@ -11,16 +11,15 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm, rankdata, spearmanr
 from common import FIELDS, load_articles
+from rp_calculator import rank_halfwidths, split_half_agree
+
+
+def half_width(v, se):
+    r = rankdata(-v); n = len(v); lo, hi = rank_halfwidths(v, se)
+    return (np.minimum(n, r + hi) - np.maximum(1, r - lo)) / 2
 
 rng = np.random.default_rng(14)
 B, SPLITS = 200, 100
-
-
-def analytic(rp, se):
-    z = (rp[None, :] - rp[:, None]) / se[None, :]
-    q = norm.cdf(z); np.fill_diagonal(q, 0.0)
-    f = norm.pdf(z) / se[None, :]; np.fill_diagonal(f, 0.0)
-    return np.sqrt(f.sum(1) ** 2 * se ** 2 + (q * (1 - q)).sum(1))
 
 
 def pool_info(x):
@@ -72,11 +71,11 @@ for field in FIELDS:
     cri_b, ranks_b = np.array(cri_b), np.array(ranks_b)
     lo, hi = np.percentile(ranks_b, [2.5, 97.5], axis=0)
     boot_half = (hi - lo) / 2
-    sd_f = analytic(cri, se)
+    hw_f = half_width(cri, se)
     rank_obs = rankdata(-cri)
     tier = lambda r, n: np.minimum(3, ((r - 1) * 4 // n).astype(int))
     same_q = (tier(ranks_b, len(names)) == tier(rank_obs, len(names))[None, :]).mean()
-    sd_raw = analytic(cri, np.maximum(se_raw, 1e-6))
+    hw_raw = half_width(cri, np.maximum(se_raw, 1e-6))
     # split-half coverage of the table-only formula
     cover, cover_raw = [], []
     for _ in range(SPLITS):
@@ -90,20 +89,20 @@ for field in FIELDS:
                 a, b = cri_se(J[j][0][i], J[j][1][i], info)
                 m.append(a); s.append(b)
             m, s = np.array(m), np.array(s); s_nf = np.maximum(s, 1e-6); s = np.maximum(s, 0.1 * np.median(s))
-            rk.append(rankdata(-m)); sd.append(analytic(m, s)); sd_nf.append(analytic(m, s_nf))
-        cover.append((np.abs(rk[0] - rk[1]) <= 1.96 * np.sqrt(sd[0] ** 2 + sd[1] ** 2)).mean())
-        cover_raw.append((np.abs(rk[0] - rk[1]) <= 1.96 * np.sqrt(sd_nf[0] ** 2 + sd_nf[1] ** 2)).mean())
+            rk.append(rankdata(-m)); sd.append(rank_halfwidths(m, s)); sd_nf.append(rank_halfwidths(m, s_nf))
+        cover.append(split_half_agree(rk[0], sd[0], rk[1], sd[1]).mean())
+        cover_raw.append(split_half_agree(rk[0], sd_nf[0], rk[1], sd_nf[1]).mean())
     se_boot = cri_b.std(axis=0, ddof=1)
     rows.append(dict(field=field, journals=len(names),
         rho_RP=spearmanr(cri, rp)[0],
         corr_se=np.corrcoef(se, se_boot)[0, 1], median_se_ratio=np.median(se / se_boot),
-        corr_halfwidth=np.corrcoef(1.96 * sd_f, boot_half)[0, 1],
-        median_halfwidth_ratio=np.median(1.96 * sd_f / np.maximum(boot_half, 0.5)),
+        corr_halfwidth=np.corrcoef(hw_f, boot_half)[0, 1],
+        median_halfwidth_ratio=np.median(hw_f / np.maximum(boot_half, 0.5)),
         split_half_coverage=np.mean(cover), same_quartile_boot=same_q,
         journals_floored=n_floored, floor_value=floor, bootstrap_resamples=B, split_repetitions=SPLITS,
         corr_se_nofloor=np.corrcoef(se_raw, se_boot)[0, 1], median_se_ratio_nofloor=np.median(se_raw / se_boot),
-        corr_halfwidth_nofloor=np.corrcoef(1.96 * sd_raw, boot_half)[0, 1],
-        median_halfwidth_ratio_nofloor=np.median(1.96 * sd_raw / np.maximum(boot_half, 0.5)),
+        corr_halfwidth_nofloor=np.corrcoef(hw_raw, boot_half)[0, 1],
+        median_halfwidth_ratio_nofloor=np.median(hw_raw / np.maximum(boot_half, 0.5)),
         split_half_coverage_nofloor=np.mean(cover_raw),
         median_interval_pct_field=100 * np.median(2 * boot_half) / len(names)))
     print(rows[-1], flush=True)

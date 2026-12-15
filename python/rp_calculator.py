@@ -38,15 +38,37 @@ def recognition_percentile(articles):
     return out
 
 
+def rank_halfwidths(rp, se):
+    """Lower and upper half-widths of the 95 percent rank interval from RP and its standard error alone.
+    E_i(x) = 1 + sum_j Phi((RP_j - x) / se_j) is the expected rank of journal i if its RP were x, and
+    V_i = sum_j q_ij (1 - q_ij), with q_ij = Phi((RP_j - RP_i) / se_j), is the variance of the number of
+    journals above it. The own-movement term is the change in expected rank over 1.96 standard errors:
+        lower = sqrt([E_i(RP_i) - E_i(RP_i + 1.96 se_i)]^2 + 1.96^2 V_i)
+        upper = sqrt([E_i(RP_i - 1.96 se_i) - E_i(RP_i)]^2 + 1.96^2 V_i)
+    (lower: toward rank 1; upper: toward rank n)."""
+    def above(x):
+        q = norm.cdf((rp[None, :] - x[:, None]) / se[None, :]); np.fill_diagonal(q, 0.0); return q
+    q = above(rp); v = (q * (1 - q)).sum(1); centre = q.sum(1)
+    best, worst = above(rp + 1.96 * se).sum(1), above(rp - 1.96 * se).sum(1)
+    return np.sqrt((centre - best) ** 2 + 1.96 ** 2 * v), np.sqrt((worst - centre) ** 2 + 1.96 ** 2 * v)
+
+
 def rank_interval(rp, se, rank):
-    """95 percent rank interval from RP and its standard error alone (delta method).
-    Var(rank_i) = g_i^2 se_i^2 + sum_j q_ij (1 - q_ij), with q_ij = Phi((RP_j - RP_i) / se_j)
-    and g_i = sum_j phi((RP_j - RP_i) / se_j) / se_j. The interval is rank +- 1.96 SD."""
-    z = (rp[None, :] - rp[:, None]) / se[None, :]
-    q = norm.cdf(z); np.fill_diagonal(q, 0.0)
-    f = norm.pdf(z) / se[None, :]; np.fill_diagonal(f, 0.0)
-    sd = np.sqrt(f.sum(1) ** 2 * se ** 2 + (q * (1 - q)).sum(1))
-    return np.maximum(1, rank - 1.96 * sd), np.minimum(len(rp), rank + 1.96 * sd)
+    """95 percent rank interval (1 = highest RP), limited to 1 and n; round the endpoints to report them."""
+    lo, hi = rank_halfwidths(rp, se)
+    return np.maximum(1, rank - lo), np.minimum(len(rp), rank + hi)
+
+
+def split_half_agree(rank_a, h_a, rank_b, h_b, directional=False):
+    """True where two half-sample ranks differ by no more than the formula allows. Default: each journal's lower and
+    upper half-widths are averaged, and the two averages are combined as sqrt(a^2 + b^2). directional=True: if half A
+    ranks lower (larger number) than half B, A's upper and B's lower half-widths are combined, and the reverse."""
+    d = rank_a - rank_b
+    if directional:
+        lim = np.where(d > 0, np.sqrt(h_a[1] ** 2 + h_b[0] ** 2), np.sqrt(h_a[0] ** 2 + h_b[1] ** 2))
+    else:
+        lim = np.sqrt(((h_a[0] + h_a[1]) / 2) ** 2 + ((h_b[0] + h_b[1]) / 2) ** 2)
+    return np.abs(d) <= lim
 
 
 if __name__ == "__main__":
