@@ -1,0 +1,2 @@
+matched_articles,journals,article_rank_corr,journal_rank_corr,median_abs_rank_diff,p90_abs_rank_diff,max_abs_rank_diff,median_ratio_scopus_to_crossref_counts
+50204,223,0.9562,0.9846,5.0,19.0,62.0,1.0

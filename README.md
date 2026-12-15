@@ -25,7 +25,8 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/14_cri_comparator.py` | CRI, its standard error (with and without the floor), evaluation | Section 4.5, Table S4 |
 | `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.7 |
 | `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2, 4.4, 4.7 |
-| `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 4.1, Limitations |
+| `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 2.4, Section 4.1, Limitations |
+| `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
 | `python/08_open_access.py`, `09_open_access_scopus.py`, `10_article_forecast.py` | earlier analyses that are no longer in the paper | none |
 
 Quartiles use one definition in all scripts: rank r of n falls in quartile 1 plus the integer part of 4(r - 1)/n.
