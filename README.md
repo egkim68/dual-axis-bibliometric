@@ -20,8 +20,8 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/06_requirements_check.py` | additivity and duplication checks, sample description | Sections 2.2 and 3 |
 | `python/07_sjr_benchmark.py` | rank correlation with SJR; needs your own file of journal codes and SJR values (not published because they identify journals) | Sections 5 and 6 |
 | `python/11_tier_stability.py` | intervals and quartile stability for each indicator | Section 4.5, Table 3 |
-| `python/12_analytic_rank_intervals.py` | formula against bootstrap (with the earlier local-slope version for comparison), split-half agreement, quartiles from normal draws | Section 4.1, Table 1, Figure 2 |
-| `python/13_formula_coverage_other_indicators.py` | split-half agreement for other indicators (200 splits) | Table 3 |
+| `python/12_analytic_rank_intervals.py` | formula against bootstrap (with the earlier local-slope version for comparison), quartiles from normal draws | Section 4.1, Table 1, Figure 2 |
+| `python/13_formula_coverage_other_indicators.py` | split-half agreement for RP and the other indicators, one run of 200 splits | Section 4.1, Tables 1 and 4 |
 | `python/14_cri_comparator.py` | CRI, its standard error (with and without the floor), evaluation | Section 4.5, Table S4 |
 | `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.7 |
 | `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2, 4.4, 4.7 |

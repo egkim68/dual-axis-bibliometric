@@ -2,9 +2,7 @@
 The interval follows from the RP and standard error of every journal (rp_calculator.rank_halfwidths: own movement as
 the change in expected rank over 1.96 standard errors, plus the variance of the number of journals above).
 For comparison, tangent() is the earlier delta-method version with the local slope g_i. Checks: (1) agreement with the
-article bootstrap (output/journal_rank_intervals.csv); (2) split-half agreement: the ranks from two random halves of
-the articles should differ by no more than the combined average half-widths (rp_calculator.split_half_agree;
-the directional pairing is reported as split_half_directional);
+article bootstrap (output/journal_rank_intervals.csv); the split-half check is in script 13, which gives the values of Tables 1 and 3;
 (3) probability of staying in the same quartile, from normal draws of RP.
 Output: output/analytic_rank_intervals.csv (per journal), output/analytic_check.csv (per field).
 Run time: a minute."""
@@ -12,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm, pearsonr, rankdata
 from common import FIELDS, load_articles
-from rp_calculator import rank_halfwidths, split_half_agree
+from rp_calculator import rank_halfwidths
 
 rng = np.random.default_rng(2026)
 
@@ -55,26 +53,13 @@ for f in FIELDS:
                                      "RP": rp, "se": se, "rank": obs_rank, "analytic_half_width": aw,
                                      "formula_low": lo, "formula_high": hi, "bootstrap_half_width": bw,
                                      "tangent_half_width": tw}))
-    # (2) split-half coverage
-    cover, cover_dir = [], []
-    for _ in range(200):
-        A, B = [], []
-        for j in names:
-            u = groups[j]; k = rng.permutation(len(u)); h = len(u) // 2
-            A.append(u[k[:h]]); B.append(u[k[h:]])
-        res = []
-        for H in (A, B):
-            m = np.array([v.mean() for v in H]); s_ = np.array([v.std(ddof=1) / np.sqrt(len(v)) for v in H])
-            res.append((rankdata(-m), rank_halfwidths(m, s_)))
-        cover.append(split_half_agree(res[0][0], res[0][1], res[1][0], res[1][1]).mean())
-        cover_dir.append(split_half_agree(res[0][0], res[0][1], res[1][0], res[1][1], directional=True).mean())
     # (3) quartile stability from normal draws
     draws = rp[None, :] + se[None, :] * rng.standard_normal((2000, n))
     rk = np.apply_along_axis(lambda c: rankdata(-c), 1, draws)
     same = (tier(rk, n) == tier(obs_rank, n)[None, :]).mean()
     rows.append({"field": f, "journals": n, "r_with_bootstrap": pearsonr(aw, bw)[0],
                  "median_analytic": np.median(aw) * 2, "median_bootstrap": np.median(bw) * 2,
-                 "median_ratio": np.median(aw[bw > 0] / bw[bw > 0]), "split_half_coverage": np.mean(cover), "split_half_directional": np.mean(cover_dir),
+                 "median_ratio": np.median(aw[bw > 0] / bw[bw > 0]),
                  "mean_endpoint_error": err.mean(), "zero_width": int(((np.rint(hi) - np.rint(lo)) == 0).sum()),
                  "r_tangent": pearsonr(tw, bw)[0], "median_ratio_tangent": np.median(tw[bw > 0] / bw[bw > 0]),
                  "mean_endpoint_error_tangent": terr.mean(),

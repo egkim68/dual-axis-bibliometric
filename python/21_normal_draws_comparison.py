@@ -35,13 +35,19 @@ def draw(mean, var, size):
 
 
 A = load_articles(); T = pd.read_csv("output/analytic_rank_intervals.csv"); rows = []
+BOOT = pd.read_csv("output/journal_rank_intervals.csv")
 for f in FIELDS:
     t = T[T.field == f]; rp = t.RP.to_numpy(); se = t.se.to_numpy(); rk = rankdata(-rp)
     nl, nh = normal_draw_interval(rp, se, 2000); hn = (nh - nl) / 2
     hb, ha = t.bootstrap_half_width.to_numpy(), t.analytic_half_width.to_numpy()
-    r = dict(field=f, journals=len(t), obs_corr_formula=np.corrcoef(ha, hb)[0, 1], obs_corr_normal=np.corrcoef(hn, hb)[0, 1],
+    b = BOOT[BOOT.field == f].set_index("journal").loc[t.journal]
+    bl, bh = np.rint(b.rank_low.to_numpy()), np.rint(b.rank_high.to_numpy())
+    fl, fh = np.rint(t.formula_low.to_numpy()), np.rint(t.formula_high.to_numpy())
+    r = dict(field=f, journals=len(t),
+             obs_endpoint_err_formula=np.mean(np.abs(fl - bl) + np.abs(fh - bh)) / 2,
+             obs_endpoint_err_normal=np.mean(np.abs(np.rint(nl) - bl) + np.abs(np.rint(nh) - bh)) / 2, obs_corr_formula=np.corrcoef(ha, hb)[0, 1], obs_corr_normal=np.corrcoef(hn, hb)[0, 1],
              obs_mae_formula=np.mean(np.abs(ha - hb)), obs_mae_normal=np.mean(np.abs(hn - hb)),
-             formula_zero_width=int((np.rint(ha) == 0).sum()))
+             formula_zero_width=int((fh == fl).sum()))
     g = A[A.field == f].groupby("journal")["u"]; th = g.mean().to_numpy(); s = g.std().to_numpy(); N = g.size().to_numpy(); n = len(th)
     true_rank = rankdata(-th); cf = np.zeros(n); cn = np.zeros(n); ct = np.zeros(n)
     for _ in range(REPS):
