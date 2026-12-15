@@ -47,7 +47,9 @@ def rank_halfwidths(rp, se):
         upper = sqrt([E_i(RP_i - 1.96 se_i) - E_i(RP_i)]^2 + 1.96^2 V_i)
     (lower: toward rank 1; upper: toward rank n)."""
     def above(x):
-        q = norm.cdf((rp[None, :] - x[:, None]) / se[None, :]); np.fill_diagonal(q, 0.0); return q
+        with np.errstate(divide="ignore", invalid="ignore"):  # a standard error of 0 gives a step at the journal's RP
+            q = norm.cdf((rp[None, :] - x[:, None]) / se[None, :])
+        np.fill_diagonal(q, 0.0); return q
     q = above(rp); v = (q * (1 - q)).sum(1); centre = q.sum(1)
     best, worst = above(rp + 1.96 * se).sum(1), above(rp - 1.96 * se).sum(1)
     return np.sqrt((centre - best) ** 2 + 1.96 ** 2 * v), np.sqrt((worst - centre) ** 2 + 1.96 ** 2 * v)
