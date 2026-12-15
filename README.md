@@ -60,3 +60,5 @@ seed changes the last decimals slightly.
 ## License
 
 MIT (see LICENSE).
+
+14. `python/14_cri_comparator.py` scores the Competitive Recognition Index (CRI), its delta-method standard error, and checks the rank-interval formula for it (`output/cri_scores.csv`, `output/cri_evaluation.csv`).
