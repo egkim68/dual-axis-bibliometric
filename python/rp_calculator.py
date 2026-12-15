@@ -1,4 +1,4 @@
-"""Recognition Percentile (RP) calculator.
+"""Recognition Percentile (RP) calculator with rank intervals.
 
 Input: a CSV with one row per article and the columns
     journal    name or code of the journal
@@ -13,6 +13,7 @@ Use:  python rp_calculator.py articles.csv results.csv
 import sys
 import numpy as np
 import pandas as pd
+from scipy.stats import norm, rankdata
 
 
 def recognition_percentile(articles):
@@ -25,12 +26,27 @@ def recognition_percentile(articles):
     size = articles.groupby(pool)["citations"].transform("size")
     articles = articles.assign(percentile=(rank - 0.5) / size)
 
-    # Journal level: N, mean percentile (RP) and its standard error
+    # Journal level: N, mean percentile (RP), its standard error and a rank interval.
+    # Use it on one field: the rank interval compares the journals in the table.
     g = articles.groupby("journal")["percentile"]
     out = pd.DataFrame({"N": g.size(), "RP": g.mean(), "SE": g.std(ddof=1) / np.sqrt(g.size())})
     out["RP_low"] = out["RP"] - 1.96 * out["SE"]
     out["RP_high"] = out["RP"] + 1.96 * out["SE"]
-    return out.reset_index()
+    out = out.reset_index()
+    out["rank"] = rankdata(-out["RP"])                # 1 = highest RP
+    out["rank_low"], out["rank_high"] = rank_interval(out["RP"].to_numpy(), out["SE"].to_numpy(), out["rank"].to_numpy())
+    return out
+
+
+def rank_interval(rp, se, rank):
+    """95 percent rank interval from RP and its standard error alone (delta method).
+    Var(rank_i) = g_i^2 se_i^2 + sum_j q_ij (1 - q_ij), with q_ij = Phi((RP_j - RP_i) / se_j)
+    and g_i = sum_j phi((RP_j - RP_i) / se_j) / se_j. The interval is rank +- 1.96 SD."""
+    z = (rp[None, :] - rp[:, None]) / se[None, :]
+    q = norm.cdf(z); np.fill_diagonal(q, 0.0)
+    f = norm.pdf(z) / se[None, :]; np.fill_diagonal(f, 0.0)
+    sd = np.sqrt(f.sum(1) ** 2 * se ** 2 + (q * (1 - q)).sum(1))
+    return np.maximum(1, rank - 1.96 * sd), np.minimum(len(rp), rank + 1.96 * sd)
 
 
 if __name__ == "__main__":
