@@ -26,7 +26,7 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.6, Table 3 |
 | `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2 and 4.6, Supplementary Note S5 |
 | `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 2.4, Section 4.1, Limitations |
-| `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
+| `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Sections 3 and 4.6, Limitations |
 | `python/19_review_checks.py` | share of intervals crossing a quartile line; floor on the article standard deviation | Section 4.2 |
 | `python/20_cluster_icc.py` | intraclass correlation of article percentiles within issues (Crossref API) | Section 4.1, Limitations, Supplementary Table S4 |
 | `python/21_normal_draws_comparison.py` | formula against rank intervals from normal draws, the local-slope version and two simpler closed-form intervals (pairwise tests; count within RP ± 1.96 SE): agreement with the bootstrap, and coverage and width in the known-truth simulation | Sections 2.4 and 4.1, Supplementary Table S4 |
