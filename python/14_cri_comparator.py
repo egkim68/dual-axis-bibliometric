@@ -61,7 +61,8 @@ for field in FIELDS:
     cri = np.array([cri_se(J[j][0], J[j][1], info)[0] for j in names])
     se = np.array([cri_se(J[j][0], J[j][1], info)[1] for j in names])
     rp = np.array([J[j][2].mean() for j in names])
-    se = np.maximum(se, 0.1 * np.median(se))
+    se_raw = se.copy(); floor = 0.1 * np.median(se); n_floored = int((se < floor).sum())
+    se = np.maximum(se, floor)
     # article bootstrap
     ranks_b, cri_b = [], []
     for _ in range(B):
@@ -73,12 +74,13 @@ for field in FIELDS:
     boot_half = (hi - lo) / 2
     sd_f = analytic(cri, se)
     rank_obs = rankdata(-cri)
-    q4 = np.ceil(rank_obs / (len(names) / 4)); qb = np.ceil(ranks_b / (len(names) / 4))
-    same_q = (qb == q4).mean()
+    tier = lambda r, n: np.minimum(3, ((r - 1) * 4 // n).astype(int))
+    same_q = (tier(ranks_b, len(names)) == tier(rank_obs, len(names))[None, :]).mean()
+    sd_raw = analytic(cri, np.maximum(se_raw, 1e-6))
     # split-half coverage of the table-only formula
-    cover = []
+    cover, cover_raw = [], []
     for _ in range(SPLITS):
-        rk, sd = [], []
+        rk, sd, sd_nf = [], [], []
         perm = {j: rng.permutation(len(J[j][0])) for j in names}
         for half in (0, 1):
             m, s = [], []
@@ -87,9 +89,10 @@ for field in FIELDS:
                 i = perm[j][:h] if half == 0 else perm[j][h:]
                 a, b = cri_se(J[j][0][i], J[j][1][i], info)
                 m.append(a); s.append(b)
-            m, s = np.array(m), np.array(s); s = np.maximum(s, 0.1 * np.median(s))
-            rk.append(rankdata(-m)); sd.append(analytic(m, s))
+            m, s = np.array(m), np.array(s); s_nf = np.maximum(s, 1e-6); s = np.maximum(s, 0.1 * np.median(s))
+            rk.append(rankdata(-m)); sd.append(analytic(m, s)); sd_nf.append(analytic(m, s_nf))
         cover.append((np.abs(rk[0] - rk[1]) <= 1.96 * np.sqrt(sd[0] ** 2 + sd[1] ** 2)).mean())
+        cover_raw.append((np.abs(rk[0] - rk[1]) <= 1.96 * np.sqrt(sd_nf[0] ** 2 + sd_nf[1] ** 2)).mean())
     se_boot = cri_b.std(axis=0, ddof=1)
     rows.append(dict(field=field, journals=len(names),
         rho_RP=spearmanr(cri, rp)[0],
@@ -97,6 +100,11 @@ for field in FIELDS:
         corr_halfwidth=np.corrcoef(1.96 * sd_f, boot_half)[0, 1],
         median_halfwidth_ratio=np.median(1.96 * sd_f / np.maximum(boot_half, 0.5)),
         split_half_coverage=np.mean(cover), same_quartile_boot=same_q,
+        journals_floored=n_floored, floor_value=floor, bootstrap_resamples=B, split_repetitions=SPLITS,
+        corr_se_nofloor=np.corrcoef(se_raw, se_boot)[0, 1], median_se_ratio_nofloor=np.median(se_raw / se_boot),
+        corr_halfwidth_nofloor=np.corrcoef(1.96 * sd_raw, boot_half)[0, 1],
+        median_halfwidth_ratio_nofloor=np.median(1.96 * sd_raw / np.maximum(boot_half, 0.5)),
+        split_half_coverage_nofloor=np.mean(cover_raw),
         median_interval_pct_field=100 * np.median(2 * boot_half) / len(names)))
     print(rows[-1], flush=True)
     scores.append(pd.DataFrame(dict(field=field, journal=names, CRI=cri, SE=se, RP=rp)))
