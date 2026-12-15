@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.stats import norm, rankdata
 from common import FIELDS, load_articles
 
-N_SPLITS = 100
+N_SPLITS = 200
 rng = np.random.default_rng(11)
 COLUMNS = {"RP": "u", "Mean": "citations", "YNM": "relative", "W": "points"}
 
