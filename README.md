@@ -14,16 +14,16 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 |---|---|---|
 | `python/rp_calculator.py` | RP, standard error, `rank_halfwidths` and `rank_interval` (Equations 3 to 5) from a table | Sections 2.1 to 2.3 |
 | `python/02_indicators.py` | N, RP and the other journal-level numbers | Section 3 |
-| `python/03_reliability.py` | reliability, persistence, removal of the most cited article, RP minus comparator intervals | Section 4.5, Table 5, Supplementary Table S4 |
-| `python/04_rank_uncertainty.py` | article bootstrap (2,000 resamples), pairs, neighbors | Sections 4.1 to 4.2, Tables 1 and 2, Figure 3 |
+| `python/03_reliability.py` | reliability, persistence, removal of the most cited article, RP minus comparator intervals | Section 4.5, Table 6, Supplementary Table S4 |
+| `python/04_rank_uncertainty.py` | article bootstrap (2,000 resamples), pairs, neighbors | Sections 4.1 to 4.2, Tables 2 and 3, Figure 3 |
 | `python/05_shrinkage.py` | shrinkage toward 0.5 (300 repetitions; the paper reports the values of script 16) | Supplementary Note S5 |
 | `python/06_requirements_check.py` | additivity and duplication checks, sample description | Sections 2.2 and 3 |
 | `python/07_sjr_benchmark.py` | rank correlation with SJR; needs your own file of journal codes and SJR values (not published because they identify journals) | Section 4.5 |
-| `python/11_tier_stability.py` | intervals and quartile stability for each indicator | Section 4.4, Table 4 |
-| `python/12_analytic_rank_intervals.py` | formula against bootstrap (with the earlier local-slope version for comparison), quartiles from normal draws | Section 4.1, Table 1, Figure 2; formula intervals of Table 3 and Supplementary Table S1 |
-| `python/13_formula_coverage_other_indicators.py` | split-half agreement for RP and the other indicators, one run of 200 splits | Sections 4.1 and 4.4, Tables 1 and 4 |
+| `python/11_tier_stability.py` | intervals and quartile stability for each indicator | Section 4.4, Table 5 |
+| `python/12_analytic_rank_intervals.py` | formula against bootstrap (with the earlier local-slope version for comparison), quartiles from normal draws | Section 4.1, Table 2, Figure 2; formula intervals of Table 4 and Supplementary Table S1 |
+| `python/13_formula_coverage_other_indicators.py` | split-half agreement for RP and the other indicators, one run of 200 splits | Sections 4.1 and 4.4, Tables 2 and 5 |
 | `python/14_cri_comparator.py` | CRI, its standard error (with and without the floor), evaluation | Section 4.4, Supplementary Tables S3 and S4 |
-| `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.6, Table 3 |
+| `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.6, Table 4 |
 | `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2 and 4.6, Supplementary Note S5 |
 | `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 2.4, Section 4.1, Limitations |
 | `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Sections 3 and 4.6, Limitations |

@@ -2,7 +2,7 @@
 The interval follows from the RP and standard error of every journal (rp_calculator.rank_halfwidths: own movement as
 the change in expected rank over 1.96 standard errors, plus the variance of the number of journals above).
 For comparison, tangent() is the earlier delta-method version with the local slope g_i. Checks: (1) agreement with the
-article bootstrap (output/journal_rank_intervals.csv); the split-half check is in script 13, which gives the values of Tables 1 and 3;
+article bootstrap (output/journal_rank_intervals.csv); the split-half check is in script 13, which gives the split-half values of Tables 2 and 5;
 (3) probability of staying in the same quartile, from normal draws of RP.
 Output: output/analytic_rank_intervals.csv (per journal), output/analytic_check.csv (per field).
 Run time: a minute."""

@@ -1,4 +1,4 @@
-"""Split-half agreement of the rank interval for RP, the mean, the year-normalized mean and W (Tables 1 and 3; one run for all).
+"""Split-half agreement of the rank interval for RP, the mean, the year-normalized mean and W (Tables 2 and 5; one run for all).
 RP_directional pairs the lower and upper half-widths by direction instead of averaging them.
 Each journal's articles are split at random into two halves; the formula (rp_calculator.rank_halfwidths)
 gives each half-sample's lower and upper half-widths; agreement is the share of journals whose ranks in the two halves

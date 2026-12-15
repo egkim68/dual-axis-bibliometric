@@ -103,7 +103,7 @@ all_table = pd.concat(tables)[["field", "indicator", "split_half", "persistence"
 all_ci = pd.concat(cis)[["field", "comparator", "split_lo", "split_hi", "persist_lo", "persist_hi"]]
 all_table.round(6).to_csv("output/reliability_persistence.csv", index=False)
 all_ci.round(6).to_csv("output/rp_minus_comparator.csv", index=False)
-print("\nLibrary and information science (Table 5)")
+print("\nLibrary and information science (Table 6)")
 print(all_table[all_table.field == "LIS"].round(3).to_string(index=False))
 print("\nRP minus comparator, 95% intervals (LIS)")
 print(all_ci[all_ci.field == "LIS"].round(4).to_string(index=False))
