@@ -33,6 +33,7 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/22_expected_rank_alternative.py` | expected rank at RP -/+ 1.96 SE alone, without the variance of the other journals: coverage in the known-truth simulation (shows why that term is needed) | not reported in the manuscript |
 | `python/23_halving_check.py` | median formula interval width when every journal's articles are halved | Section 4.3 |
 | `python/24_temporal_check.py` | early against late cohort ranks within the formula intervals, against two random halves of the early cohort | Section 4.5 |
+| `python/25_standing_output_map.py` | RP against the number of articles: correlation, regions by the medians, journals whose half by RP is not settled | Section 4.7, Figure 4 |
 | `python/08_open_access.py`, `09_open_access_scopus.py`, `10_article_forecast.py` | earlier analyses that are no longer in the paper | none |
 
 Quartiles use one definition in all scripts: rank r of n falls in quartile 1 plus the integer part of 4(r - 1)/n.
