@@ -29,7 +29,7 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
 | `python/19_review_checks.py` | share of intervals crossing a quartile line; floor on the article standard deviation | Section 4.2 |
 | `python/20_cluster_icc.py` | intraclass correlation of article percentiles within issues (Crossref API) | Section 4.1, Limitations, Supplementary Table S4 |
-| `python/21_normal_draws_comparison.py` | formula against rank intervals from normal draws and the local-slope version: agreement with the bootstrap and coverage in the known-truth simulation | Section 4.1 |
+| `python/21_normal_draws_comparison.py` | formula against rank intervals from normal draws, the local-slope version and two simpler closed-form intervals (pairwise tests; count within RP ± 1.96 SE): agreement with the bootstrap, and coverage and width in the known-truth simulation | Sections 2.4 and 4.1, Supplementary Table S4 |
 | `python/22_expected_rank_alternative.py` | expected rank at RP -/+ 1.96 SE alone, without the variance of the other journals: coverage in the known-truth simulation (shows why that term is needed) | not reported in the manuscript |
 | `python/23_halving_check.py` | median formula interval width when every journal's articles are halved | Section 4.3 |
 | `python/24_temporal_check.py` | early against late cohort ranks within the formula intervals, against two random halves of the early cohort | Section 4.5 |
