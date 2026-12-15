@@ -27,6 +27,8 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2, 4.4, 4.7 |
 | `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 2.4, Section 4.1, Limitations |
 | `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
+| `python/19_review_checks.py` | share of intervals crossing a quartile line; floor on the article standard deviation | Section 4.2 |
+| `python/20_cluster_icc.py` | intraclass correlation of article percentiles within issues (Crossref API) | Section 4.1, Limitations |
 | `python/08_open_access.py`, `09_open_access_scopus.py`, `10_article_forecast.py` | earlier analyses that are no longer in the paper | none |
 
 Quartiles use one definition in all scripts: rank r of n falls in quartile 1 plus the integer part of 4(r - 1)/n.
