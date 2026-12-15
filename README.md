@@ -19,6 +19,7 @@ field and publication year. It is reported next to the number of articles (N).
 * `python/08_open_access.py`: open access articles against other articles, within and between journals (Section 3.11)
 * `python/09_open_access_scopus.py`: the same open access comparison from Scopus alone; needs your own Scopus export, which names journals and is not published
 * `python/10_article_forecast.py`: prediction test; a journal's early-cohort score against the percentile of each late-cohort article (about 20 seconds)
+* `python/11_tier_stability.py`: rank intervals and quartile stability for RP, the mean, T0, W, PP10 and the h-index in all seven fields (about 15 seconds)
 * `python/06_requirements_check.py`: additivity and duplication checks (Section 3.6) and the sample description (Section 3.1)
 * `python/common.py`: helper functions used by the other scripts
 * `output/`: results written by the scripts, including the RP and rank interval of every journal (by code)
