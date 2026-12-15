@@ -23,8 +23,8 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/12_analytic_rank_intervals.py` | formula against bootstrap (with the earlier local-slope version for comparison), quartiles from normal draws | Section 4.1, Table 1, Figure 2; formula intervals of Table 3 and Supplementary Table S1 |
 | `python/13_formula_coverage_other_indicators.py` | split-half agreement for RP and the other indicators, one run of 200 splits | Sections 4.1 and 4.4, Tables 1 and 4 |
 | `python/14_cri_comparator.py` | CRI, its standard error (with and without the floor), evaluation | Section 4.4, Supplementary Tables S3 and S4 |
-| `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.7, Table 3 |
-| `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2 and 4.7, Supplementary Note S5 |
+| `python/15_shared_pool_sensitivity.py` | shared-pool and year-stratified bootstraps (1,000 resamples), endpoints and quartile probabilities, top-decile probabilities, tiers | Sections 4.2 and 4.6, Table 3 |
+| `python/16_audit_sensitivity.py` | pairs with Bonferroni and Benjamini-Hochberg, neighbor thresholds, normality by journal size, shrinkage targets and k, half-journal pools | Sections 4.1, 4.2 and 4.6, Supplementary Note S5 |
 | `python/17_simulation_known_truth.py` | simulation with known true RP: coverage of the true rank, edge behavior, clustered articles | Section 2.4, Section 4.1, Limitations |
 | `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
 | `python/19_review_checks.py` | share of intervals crossing a quartile line; floor on the article standard deviation | Section 4.2 |
@@ -33,7 +33,7 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/22_expected_rank_alternative.py` | expected rank at RP -/+ 1.96 SE alone, without the variance of the other journals: coverage in the known-truth simulation (shows why that term is needed) | not reported in the manuscript |
 | `python/23_halving_check.py` | median formula interval width when every journal's articles are halved | Section 4.3 |
 | `python/24_temporal_check.py` | early against late cohort ranks within the formula intervals, against two random halves of the early cohort | Section 4.5 |
-| `python/25_standing_output_map.py` | RP against the number of articles: correlation, regions by the medians, journals whose half by RP is not settled | Section 4.6, Figure 4 |
+| `python/25_standing_output_map.py` | RP against the number of articles: correlation, regions by the medians, journals whose half by RP is not settled | Section 4.7, Figure 4 |
 | `python/26_formula_other_indicators_bootstrap.py` | formula against the article bootstrap (2,000 resamples) for citations per article, the year-normalized mean and W | Section 4.4, Supplementary Table S4 |
 | `python/08_open_access.py`, `09_open_access_scopus.py`, `10_article_forecast.py` | earlier analyses that are no longer in the paper | none |
 
