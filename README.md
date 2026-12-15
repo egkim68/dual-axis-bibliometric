@@ -29,6 +29,7 @@ Scripts are run from this folder. Each script sets its own random seed; resampli
 | `python/18_second_source_check.py` | Crossref counts against Scopus counts for LIS articles matched by DOI (needs a Scopus export, which is not distributed; aggregates only) | Section 3, Limitations |
 | `python/19_review_checks.py` | share of intervals crossing a quartile line; floor on the article standard deviation | Section 4.2 |
 | `python/20_cluster_icc.py` | intraclass correlation of article percentiles within issues (Crossref API) | Section 4.1, Limitations |
+| `python/21_normal_draws_comparison.py` | formula against rank intervals from normal draws: agreement with the bootstrap and coverage in the known-truth simulation | Section 4.1 |
 | `python/08_open_access.py`, `09_open_access_scopus.py`, `10_article_forecast.py` | earlier analyses that are no longer in the paper | none |
 
 Quartiles use one definition in all scripts: rank r of n falls in quartile 1 plus the integer part of 4(r - 1)/n.
