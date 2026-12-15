@@ -1,0 +1,8 @@
+field,journals,median_interval_fixed,same_quartile_fixed,median_interval_shared,same_quartile_shared,corr_width,median_ratio_shared_to_fixed,tiers
+LIS,235,22.0,0.9291,22.0,0.929,0.9987,1.0,23
+SOC,74,7.0,0.9072,7.0,0.9074,0.9937,1.0,13
+ECO,75,8.025,0.9468,8.025,0.9464,0.9958,1.0,16
+EDU,75,8.0,0.8916,8.0,0.8913,0.9954,1.0,15
+CSA,72,6.0,0.9344,6.0125,0.9346,0.9952,1.0,15
+PH,71,8.025,0.9149,8.0,0.9163,0.9942,1.0,15
+PHY,74,5.525,0.9262,6.0,0.9262,0.9951,1.0,22

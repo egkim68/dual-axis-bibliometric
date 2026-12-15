@@ -62,3 +62,4 @@ seed changes the last decimals slightly.
 MIT (see LICENSE).
 
 14. `python/14_cri_comparator.py` scores the Competitive Recognition Index (CRI), its delta-method standard error, and checks the rank-interval formula for it (`output/cri_scores.csv`, `output/cri_evaluation.csv`).
+15. `python/15_shared_pool_sensitivity.py` recomputes pool percentiles inside the bootstrap to test the shared reference pool, and counts indistinguishable tiers (`output/shared_pool_sensitivity.csv`).
